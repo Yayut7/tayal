@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>泰雅小獵人：入山前的準備</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tailwind Theme Customization -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forestGreen: '#1b3f27',
+            atayalRed: '#d2232a',
+            atayalBlack: '#1a1a1a',
+            atayalSand: '#fdf6ed',
+            gold: '#d4af37'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 泰雅族幾何織紋背景效果 */
+    .atayal-pattern {
+      background-color: #d2232a;
+      background-image: linear-gradient(30deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
+                        linear-gradient(150deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
+                        linear-gradient(30deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
+                        linear-gradient(150deg, #1a1a1a 12%, transparent 12.5%, transparent 87%, #1a1a1a 87.5%, #1a1a1a),
+                        linear-gradient(60deg, #fdf6ed 25%, transparent 25.5%, transparent 75%, #fdf6ed 75.5%, #fdf6ed),
+                        linear-gradient(60deg, #fdf6ed 25%, transparent 25.5%, transparent 75%, #fdf6ed 75.5%, #fdf6ed);
+      background-size: 40px 70px;
+      background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
+    }
+    
+    .atayal-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #d2232a,
+        #d2232a 10px,
+        #fdf6ed 10px,
+        #fdf6ed 20px,
+        #1a1a1a 20px,
+        #1a1a1a 30px
+      );
+    }
+
+    /* 自訂平滑過渡 */
+    .fade-enter {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    .fade-exit {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="bg-atayalSand text-gray-800 min-h-screen flex flex-col font-sans selection:bg-atayalRed selection:text-white">
+
+  <!-- 音效按鈕與頂部織紋 -->
+  <div class="atayal-border h-4 w-full shadow-md"></div>
+  
+  <header class="bg-forestGreen text-atayalSand py-4 px-6 flex justify-between items-center shadow-lg">
+    <div class="flex items-center space-x-3">
+      <div class="bg-atayalRed p-2 rounded-full border border-atayalSand/20 shadow-inner">
+        <i data-lucide="shield" class="w-6 h-6 text-atayalSand"></i>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-wider">泰雅小獵人：入山前的準備</h1>
+        <p class="text-xs text-atayalSand/70">部落數學文化學習系統 • 改編自李棟山踏查教材</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-4">
+      <button onclick="toggleMute()" id="sound-btn" class="bg-white/10 hover:bg-white/20 text-atayalSand p-2.5 rounded-full transition-all duration-300 flex items-center justify-center border border-atayalSand/20" title="開啟/關閉音樂">
+        <i data-lucide="volume-2" id="sound-icon" class="w-5 h-5"></i>
+      </button>
+      <span class="hidden md:inline-block bg-atayalRed text-xs px-3 py-1 rounded-full font-bold uppercase tracking-widest text-white shadow-sm border border-white/20">Lokah!</span>
+    </div>
+  </header>
+
+  <!-- 遊戲主容器 -->
+  <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+    
+    <!-- 進度指示器 -->
+    <div id="progress-bar-container" class="mb-6 bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-forestGreen/10 hidden">
+      <div class="flex items-center justify-between text-xs text-forestGreen font-bold mb-2">
+        <span class="flex items-center gap-1"><i data-lucide="compass" class="w-4 h-4"></i> 獵人集訓中</span>
+        <span id="progress-text">關卡 1 / 3</span>
+      </div>
+      <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+        <div id="progress-bar-fill" class="bg-atayalRed h-full transition-all duration-500" style="width: 33.33%;"></div>
+      </div>
+    </div>
+
+    <!-- 遊戲視窗卡片 -->
+    <div id="game-card" class="bg-white rounded-3xl shadow-xl overflow-hidden min-h-[500px] flex flex-col border border-forestGreen/15 relative">
+      
+      <!-- 關卡背景紋飾 -->
+      <div class="absolute top-0 right-0 opacity-5 pointer-events-none p-4">
+        <div class="atayal-pattern w-32 h-32 rounded-full"></div>
+      </div>
+
+      <!-- 開場畫面 -->
+      <div id="screen-intro" class="flex-grow flex flex-col items-center justify-center p-8 text-center space-y-6">
+        <div class="relative">
+          <div class="atayal-pattern w-24 h-24 rounded-full border-4 border-forestGreen flex items-center justify-center mx-auto shadow-lg">
+            <span class="text-white font-extrabold text-4xl">🌲</span>
+          </div>
+          <span class="absolute -bottom-2 -right-2 bg-gold text-forestGreen text-xs font-black px-2 py-0.5 rounded-full border border-forestGreen">Batu</span>
+        </div>
+        
+        <div class="max-w-xl space-y-4">
+          <h2 class="text-3xl font-black text-forestGreen tracking-wide">Yaba 說：<br>「心思要像祖先一樣細密。」</h2>
+          <div class="bg-forestGreen/5 rounded-2xl p-5 text-gray-700 leading-relaxed border border-forestGreen/10 relative text-left">
+            <span class="text-4xl text-forestGreen/10 font-serif absolute -top-2 left-2">“</span>
+            <p class="pl-6 font-medium">歡迎你，年輕的泰雅勇士！在我們跟著 <span class="text-atayalRed font-bold">Batu 老師</span>踏入李棟山獵場之前，必須做好萬全準備。我們要測量陷阱、校準祖傳獵刀、並用山林的葉子打包行囊。這些都需要極度精準的**「小數知識」**，準備好了嗎？</p>
+          </div>
+        </div>
+
+        <button onclick="startGame()" class="group relative px-10 py-5 bg-atayalRed hover:bg-red-700 text-white font-black text-xl rounded-2xl shadow-xl hover:shadow-red-700/20 transform hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+          <span class="relative z-10 flex items-center justify-center gap-2 tracking-widest">
+            開始挑戰 <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
+          </span>
+          <div class="absolute inset-0 bg-gradient-to-r from-forestGreen to-transparent opacity-0 group-hover:opacity-10 transition-opacity"></div>
+        </button>
+      </div>
+
+      <!-- 第一關：【數值定位板】精準的陷阱測量 -->
+      <div id="screen-stage1" class="hidden flex-grow flex flex-col p-6 md:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <div>
+            <span class="bg-forestGreen/10 text-forestGreen text-xs font-bold px-3 py-1 rounded-full">第一關：精準的陷阱測量 (mrusa)</span>
+            <h3 class="text-2xl font-black text-forestGreen mt-1">黃藤繩與陷阱套索</h3>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 text-amber-800 text-sm p-3 rounded-xl max-w-md flex items-start gap-2">
+            <i data-lucide="info" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+            <p>Batu 老師提示：「我們要捕捉山羌，黃藤繩的長度必須精準裁切為 <strong class="text-atayalRed text-base">1.803</strong> 公尺。請在定位板填上正確的數字！」</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 互動操作區 -->
+          <div class="lg:col-span-7 space-y-6">
+            <h4 class="font-bold text-gray-700 text-center lg:text-left flex items-center gap-2">
+              <span class="bg-atayalRed text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">1</span> 
+              請將 1.803 填入萬進位定位板的對應格子中：
+            </h4>
+            
+            <!-- 定位板卡片 -->
+            <div class="bg-atayalSand border-2 border-forestGreen/20 rounded-2xl overflow-hidden shadow-inner p-4 md:p-6">
+              <div class="grid grid-cols-4 gap-2 md:gap-4 text-center font-bold mb-4">
+                <div class="bg-forestGreen text-atayalSand py-2 rounded-lg text-sm md:text-base">個位</div>
+                <div class="bg-atayalRed text-white py-2 rounded-lg text-sm md:text-base">十分位</div>
+                <div class="bg-atayalRed text-white py-2 rounded-lg text-sm md:text-base">百分位</div>
+                <div class="bg-atayalRed text-white py-2 rounded-lg text-sm md:text-base">千分位</div>
+              </div>
+              <div class="grid grid-cols-4 gap-2 md:gap-4 items-center relative">
+                <!-- 小數點符號 -->
+                <div class="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 z-10 pointer-events-none">
+                  <span class="text-6xl text-forestGreen font-black">.</span>
+                </div>
+                
+                <!-- 個位輸入框 -->
+                <div class="flex flex-col items-center">
+                  <input type="text" id="s1-ones" maxlength="1" class="w-full text-center text-3xl font-black py-4 bg-white border-2 border-gray-300 rounded-xl focus:border-forestGreen focus:ring-4 focus:ring-forestGreen/10 transition-all outline-none" placeholder="0">
+                  <span class="text-xs text-gray-500 mt-2">1 的位置</span>
+                </div>
+                <!-- 十分位輸入框 -->
+                <div class="flex flex-col items-center">
+                  <input type="text" id="s1-tenths" maxlength="1" class="w-full text-center text-3xl font-black py-4 bg-white border-2 border-gray-300 rounded-xl focus:border-atayalRed focus:ring-4 focus:ring-atayalRed/10 transition-all outline-none" placeholder="0">
+                  <span class="text-xs text-gray-500 mt-2">0.1 的位置</span>
+                </div>
+                <!-- 百分位輸入框 -->
+                <div class="flex flex-col items-center">
+                  <input type="text" id="s1-hundredths" maxlength="1" class="w-full text-center text-3xl font-black py-4 bg-white border-2 border-gray-300 rounded-xl focus:border-atayalRed focus:ring-4 focus:ring-atayalRed/10 transition-all outline-none" placeholder="0">
+                  <span class="text-xs text-gray-500 mt-2">0.01 的位置</span>
+                </div>
+                <!-- 千分位輸入框 -->
+                <div class="flex flex-col items-center">
+                  <input type="text" id="s1-thousandths" maxlength="1" class="w-full text-center text-3xl font-black py-4 bg-white border-2 border-gray-300 rounded-xl focus:border-atayalRed focus:ring-4 focus:ring-atayalRed/10 transition-all outline-none" placeholder="0">
+                  <span class="text-xs text-gray-500 mt-2">0.001 的位置</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 反饋提示區 -->
+            <div id="s1-feedback" class="h-10 text-center font-bold transition-all duration-300 flex items-center justify-center gap-2"></div>
+
+            <div class="flex justify-end pt-2">
+              <button onclick="checkStage1()" class="px-8 py-3.5 bg-forestGreen hover:bg-emerald-900 text-white font-black rounded-xl shadow-lg hover:shadow-emerald-900/10 transition-all duration-200 tracking-wider">
+                送出測量長度
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側動態視覺繪圖區 -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center p-4 bg-slate-50 rounded-2xl border border-gray-100 min-h-[300px]">
+            <div class="relative w-full aspect-square max-w-[280px]">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <!-- 地面與背景山丘 -->
+                <path d="M 10 160 Q 100 140 190 160 L 190 200 L 10 200 Z" fill="#6B8E23" opacity="0.3"/>
+                <!-- 陷阱木樁 -->
+                <g id="s1-peg">
+                  <path d="M 95 160 L 105 160 L 105 70 Q 100 65 95 70 Z" fill="#8B4513" stroke="#5C2E0B" stroke-width="2"/>
+                  <!-- 木頭紋路 -->
+                  <line x1="100" y1="80" x2="100" y2="140" stroke="#5C2E0B" stroke-width="1" opacity="0.4"/>
+                </g>
+                <!-- 未纏繞的藤繩 -->
+                <path id="s1-rope" d="M -10 160 Q 50 150 90 158" fill="none" stroke="#D2B48C" stroke-width="4" stroke-linecap="round"/>
+                <!-- 成功後顯示發光的套索圈 -->
+                <ellipse id="s1-glow-loop" cx="100" cy="110" rx="35" ry="12" fill="none" stroke="#FFD700" stroke-width="6" stroke-dasharray="10 5" class="opacity-0 transition-opacity duration-500" />
+                <ellipse id="s1-loop" cx="100" cy="110" rx="32" ry="10" fill="none" stroke="#CD853F" stroke-width="4" class="opacity-0 transition-opacity duration-500" />
+              </svg>
+              <!-- 獵物腳印 -->
+              <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 opacity-60">
+                <span class="text-3xl text-amber-900/40">🐾</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 text-center">
+              套腳式陷阱 (mrusa) 結構示意圖
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二關：【數值化聚】祖傳獵刀的拆解 -->
+      <div id="screen-stage2" class="hidden flex-grow flex flex-col p-6 md:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <div>
+            <span class="bg-forestGreen/10 text-forestGreen text-xs font-bold px-3 py-1 rounded-full">第二關：祖傳獵刀的拆解 (lalat)</span>
+            <h3 class="text-2xl font-black text-forestGreen mt-1">分析獵刀的位值結構</h3>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 text-amber-800 text-sm p-3 rounded-xl max-w-md flex items-start gap-2">
+            <i data-lucide="info" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+            <p>Batu 老師摸著獵刀說：「精準的配重是安全出獵的保障。這把獵刀刀柄長度是 <strong class="text-atayalRed text-base">12.347</strong> 公分。請算算看它是由多少個不同的位值組成的？」</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 互動操作區 -->
+          <div class="lg:col-span-7 space-y-6">
+            <h4 class="font-bold text-gray-700 flex items-center gap-2">
+              <span class="bg-atayalRed text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">2</span> 
+              請在空格中填入正確的數字，完成位值拆解等式：
+            </h4>
+
+            <div class="bg-atayalSand border-2 border-forestGreen/20 rounded-2xl p-6 shadow-inner space-y-6">
+              <!-- 目標數值 -->
+              <div class="text-center">
+                <span class="text-xs font-bold text-forestGreen tracking-wider uppercase">目標長度</span>
+                <div class="text-4xl font-black text-atayalRed tracking-widest mt-1">12.347 公分</div>
+              </div>
+
+              <!-- 等式填空 -->
+              <div class="flex flex-wrap items-center justify-center gap-y-4 gap-x-2 text-lg md:text-xl font-bold text-gray-800">
+                <span class="text-2xl font-black text-forestGreen">12.347</span>
+                <span>=</span>
+                
+                <!-- 十 -->
+                <div class="flex items-center space-x-1 bg-white px-2 py-1 rounded-xl shadow-sm border border-gray-200">
+                  <span>10 ×</span>
+                  <input type="text" id="s2-val1" maxlength="1" class="w-10 text-center font-black text-atayalRed border-b-2 border-forestGreen focus:outline-none focus:border-atayalRed bg-transparent" placeholder="?">
+                </div>
+                <span>+</span>
+                
+                <!-- 個 -->
+                <div class="flex items-center space-x-1 bg-white px-2 py-1 rounded-xl shadow-sm border border-gray-200">
+                  <span>1 ×</span>
+                  <input type="text" id="s2-val2" maxlength="1" class="w-10 text-center font-black text-atayalRed border-b-2 border-forestGreen focus:outline-none focus:border-atayalRed bg-transparent" placeholder="?">
+                </div>
+                <span>+</span>
+                
+                <!-- 十分 -->
+                <div class="flex items-center space-x-1 bg-white px-2 py-1 rounded-xl shadow-sm border border-gray-200">
+                  <span>0.1 ×</span>
+                  <input type="text" id="s2-val3" maxlength="1" class="w-10 text-center font-black text-atayalRed border-b-2 border-forestGreen focus:outline-none focus:border-atayalRed bg-transparent" placeholder="?">
+                </div>
+                <span>+</span>
+                
+                <!-- 百分 -->
+                <div class="flex items-center space-x-1 bg-white px-2 py-1 rounded-xl shadow-sm border border-gray-200">
+                  <span>0.01 ×</span>
+                  <input type="text" id="s2-val4" maxlength="1" class="w-10 text-center font-black text-atayalRed border-b-2 border-forestGreen focus:outline-none focus:border-atayalRed bg-transparent" placeholder="?">
+                </div>
+                <span>+</span>
+                
+                <!-- 千分 -->
+                <div class="flex items-center space-x-1 bg-white px-2 py-1 rounded-xl shadow-sm border border-gray-200">
+                  <span>0.001 ×</span>
+                  <input type="text" id="s2-val5" maxlength="1" class="w-10 text-center font-black text-atayalRed border-b-2 border-forestGreen focus:outline-none focus:border-atayalRed bg-transparent" placeholder="?">
+                </div>
+              </div>
+            </div>
+
+            <!-- 反饋提示區 -->
+            <div id="s2-feedback" class="h-10 text-center font-bold transition-all duration-300 flex items-center justify-center gap-2"></div>
+
+            <div class="flex justify-between pt-2">
+              <button onclick="goToStage(1)" class="px-6 py-3 border-2 border-gray-300 text-gray-600 hover:bg-gray-50 font-black rounded-xl transition-all duration-200">
+                上一步
+              </button>
+              <button onclick="checkStage2()" class="px-8 py-3.5 bg-forestGreen hover:bg-emerald-900 text-white font-black rounded-xl shadow-lg hover:shadow-emerald-900/10 transition-all duration-200 tracking-wider">
+                校準獵刀裝備
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側繪圖區 (獵刀與光芒) -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center p-4 bg-slate-50 rounded-2xl border border-gray-100 min-h-[300px] relative overflow-hidden">
+            <div class="relative w-full aspect-square max-w-[280px]">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <!-- 特效發光環 -->
+                <circle id="s2-glow" cx="100" cy="100" r="70" fill="none" stroke="#FF0000" stroke-width="0" class="opacity-0 transition-all duration-300"/>
+                
+                <!-- 傳統獵刀繪製 -->
+                <g id="s2-knife" transform="translate(0, 0)">
+                  <!-- 刀鞘背景 -->
+                  <path d="M 40 130 C 70 135 140 120 160 85 C 140 100 80 110 50 105 Z" fill="#8B4513" opacity="0.3" stroke="#5C2E0B" stroke-width="1"/>
+                  
+                  <!-- 刀柄 (12.347 公分測量焦點) -->
+                  <path id="s2-handle" d="M 30 110 L 65 118 L 60 135 L 25 125 Z" fill="#D2B48C" stroke="#5C2E0B" stroke-width="2"/>
+                  <!-- 刀柄纏繞紅線裝飾 -->
+                  <line x1="35" y1="112" x2="30" y2="127" stroke="#d2232a" stroke-width="2"/>
+                  <line x1="43" y1="114" x2="38" y2="129" stroke="#d2232a" stroke-width="2"/>
+                  <line x1="51" y1="116" x2="46" y2="131" stroke="#d2232a" stroke-width="2"/>
+                  <line x1="59" y1="118" x2="54" y2="133" stroke="#d2232a" stroke-width="2"/>
+                  
+                  <!-- 刀刃 (泰雅傳統彎刀形狀) -->
+                  <path d="M 65 118 C 95 125 140 110 165 75 C 135 95 90 105 60 105 Z" fill="#E6E6E6" stroke="#999999" stroke-width="2"/>
+                  <!-- 刀鋒高光 -->
+                  <path d="M 65 118 C 95 125 140 110 165 75 C 145 90 105 100 70 101 Z" fill="#FFFFFF" opacity="0.6"/>
+                </g>
+                
+                <!-- 測量提示尺規線 -->
+                <g opacity="0.8">
+                  <line x1="25" y1="145" x2="62" y2="153" stroke="#d2232a" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <line x1="25" y1="140" x2="25" y2="150" stroke="#d2232a" stroke-width="1.5"/>
+                  <line x1="62" y1="148" x2="62" y2="158" stroke="#d2232a" stroke-width="1.5"/>
+                  <text x="35" y="165" font-size="10" font-weight="bold" fill="#d2232a" transform="rotate(12, 35, 165)">刀柄: 12.347 cm</text>
+                </g>
+              </svg>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 text-center">
+              泰雅祖傳獵刀 (lalat) 結構與配重測算
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三關：【影像連連看】山林的綠色包裹術 -->
+      <div id="screen-stage3" class="hidden flex-grow flex flex-col p-6 md:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <div>
+            <span class="bg-forestGreen/10 text-forestGreen text-xs font-bold px-3 py-1 rounded-full">第三關：山林的綠色包裹術</span>
+            <h3 class="text-2xl font-black text-forestGreen mt-1">依照重量配對適合的包裝植物</h3>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 text-amber-800 text-sm p-3 rounded-xl max-w-md flex items-start gap-2">
+            <i data-lucide="info" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+            <p>Batu 老師指著地上的植物：「山林就是我們最好的資材庫。請依據食材的重量大小，連線到最合適的葉子包材。」</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- 左側食材區 (3選1) -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+            <h5 class="text-center font-bold text-gray-500 text-xs tracking-wider uppercase">步驟 A：點選左側食材</h5>
+            <div id="food-container" class="space-y-3 flex-grow flex flex-col justify-center">
+              <!-- 食材 1 -->
+              <button onclick="selectFood(1)" id="food-card-1" class="w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden">
+                <span class="text-3xl">🍖</span>
+                <div>
+                  <div class="font-black text-gray-800">山豬腿肉</div>
+                  <div class="text-atayalRed font-black text-lg">3.475 kg</div>
+                </div>
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity">
+                  <i data-lucide="link" class="w-5 h-5 text-forestGreen"></i>
+                </div>
+              </button>
+              
+              <!-- 食材 2 -->
+              <button onclick="selectFood(2)" id="food-card-2" class="w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden">
+                <span class="text-3xl">🥓</span>
+                <div>
+                  <div class="font-black text-gray-800">山豬三層肉</div>
+                  <div class="text-atayalRed font-black text-lg">1.924 kg</div>
+                </div>
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity">
+                  <i data-lucide="link" class="w-5 h-5 text-forestGreen"></i>
+                </div>
+              </button>
+              
+              <!-- 食材 3 -->
+              <button onclick="selectFood(3)" id="food-card-3" class="w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden">
+                <span class="text-3xl">🐟</span>
+                <div>
+                  <div class="font-black text-gray-800">高山溪魚</div>
+                  <div class="text-atayalRed font-black text-lg">0.63 kg</div>
+                </div>
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity">
+                  <i data-lucide="link" class="w-5 h-5 text-forestGreen"></i>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 中間背簍與動畫視覺區 -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center bg-slate-50 rounded-2xl border border-gray-100 p-4 relative min-h-[260px]">
+            <div id="matching-instruction" class="absolute top-3 text-center px-4">
+              <span class="text-xs bg-forestGreen text-white px-2.5 py-1 rounded-full font-bold animate-pulse">請配對連線！</span>
+            </div>
+            
+            <div class="relative w-full aspect-square max-w-[200px] flex items-center justify-center">
+              <!-- 泰雅背簍 (tkan) SVG -->
+              <svg viewBox="0 0 100 100" class="w-full h-full max-w-[160px]">
+                <!-- 背簍外框與編織網格 -->
+                <path d="M 25 20 L 75 20 L 68 85 L 32 85 Z" fill="#D2B48C" stroke="#8B4513" stroke-width="2.5"/>
+                <!-- 竹編網格線條 -->
+                <path d="M 27 30 L 73 30 M 29 40 L 71 40 M 30 50 L 70 50 M 31 60 L 69 60 M 32 70 L 68 70 M 32 80 L 68 80" stroke="#8B4513" stroke-width="1.5" opacity="0.6"/>
+                <path d="M 35 20 L 45 85 M 50 20 L 50 85 M 65 20 L 55 85" stroke="#8B4513" stroke-width="1.5" opacity="0.6"/>
+                <!-- 傳統紅色編織飾邊 -->
+                <path d="M 25 18 L 75 18 L 75 24 L 25 24 Z" fill="#d2232a"/>
+                <!-- 背帶 -->
+                <path d="M 20 40 Q 5 50 20 70 M 80 40 Q 95 50 80 70" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+              </svg>
+              <!-- 飛入背簍的包裝物件動畫定位點 -->
+              <div id="flying-item" class="absolute text-4xl opacity-0 transition-all duration-700 pointer-events-none">🍃</div>
+            </div>
+            <p class="text-xs font-bold text-forestGreen mt-2">泰雅傳統竹編背簍 (tkan)</p>
+          </div>
+
+          <!-- 右側葉子區 (3選1) -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+            <h5 class="text-center font-bold text-gray-500 text-xs tracking-wider uppercase">步驟 B：點選適合的葉片</h5>
+            <div id="leaf-container" class="space-y-3 flex-grow flex flex-col justify-center">
+              <!-- 葉片 A -->
+              <button onclick="selectLeaf('A')" id="leaf-card-A" class="w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden">
+                <span class="text-3xl">🍃</span>
+                <div>
+                  <div class="font-black text-gray-800">芭蕉葉 <span class="text-xs text-gray-500 block font-normal">abaw guqoh (超大葉面)</span></div>
+                  <div class="text-forestGreen font-bold text-sm">適合超重食材包裹</div>
+                </div>
+                <div class="absolute left-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity">
+                  <i data-lucide="link" class="w-5 h-5 text-forestGreen"></i>
+                </div>
+              </button>
+
+              <!-- 葉片 B -->
+              <button onclick="selectLeaf('B')" id="leaf-card-B" class="w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden">
+                <span class="text-3xl">🌿</span>
+                <div>
+                  <div class="font-black text-gray-800">月桃葉 <span class="text-xs text-gray-500 block font-normal">abaw bsyaw (中等堅韌)</span></div>
+                  <div class="text-forestGreen font-bold text-sm">適合中等重量食材</div>
+                </div>
+                <div class="absolute left-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity">
+                  <i data-lucide="link" class="w-5 h-5 text-forestGreen"></i>
+                </div>
+              </button>
+
+              <!-- 葉片 C -->
+              <button onclick="selectLeaf('C')" id="leaf-card-C" class="w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden">
+                <span class="text-3xl">🍀</span>
+                <div>
+                  <div class="font-black text-gray-800">野芋葉 <span class="text-xs text-gray-500 block font-normal">abaw sehuy (小巧精緻)</span></div>
+                  <div class="text-forestGreen font-bold text-sm">適合輕量食材包裝</div>
+                </div>
+                <div class="absolute left-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity">
+                  <i data-lucide="link" class="w-5 h-5 text-forestGreen"></i>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 狀態與下一步控制 -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100">
+          <div id="s3-feedback" class="text-sm font-bold text-gray-600"></div>
+          <div class="flex space-x-4 w-full md:w-auto">
+            <button onclick="goToStage(2)" class="flex-1 md:flex-initial px-6 py-3 border-2 border-gray-300 text-gray-600 hover:bg-gray-50 font-black rounded-xl transition-all duration-200">
+              上一步
+            </button>
+            <button onclick="checkStage3()" id="s3-submit-btn" disabled class="flex-1 md:flex-initial px-8 py-3.5 bg-gray-300 text-gray-500 font-black rounded-xl cursor-not-allowed transition-all duration-200 tracking-wider">
+              完成行囊包裝
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 破關畫面：【Mhway su / Lokah su!】 -->
+      <div id="screen-win" class="hidden flex-grow flex flex-col items-center justify-center p-8 text-center space-y-6">
+        <div class="relative">
+          <div class="atayal-pattern w-32 h-32 rounded-full border-4 border-forestGreen flex items-center justify-center mx-auto shadow-2xl animate-bounce">
+            <span class="text-white font-extrabold text-5xl">🥇</span>
+          </div>
+          <div class="absolute -bottom-2 -right-4 bg-gold text-forestGreen font-black text-sm px-4 py-1 rounded-full border-2 border-forestGreen shadow-md">
+            Mhway su!
+          </div>
+        </div>
+
+        <div class="max-w-xl space-y-4">
+          <h2 class="text-4xl font-black text-forestGreen tracking-wider">Lokah su! 你太棒了！</h2>
+          <p class="text-lg font-bold text-atayalRed tracking-widest">獲得「Tayal 小獵人銅刃勳章」</p>
+          
+          <div class="bg-forestGreen/5 rounded-2xl p-6 text-gray-700 leading-relaxed border border-forestGreen/10 relative text-left">
+            <p class="font-semibold text-center mb-2 text-forestGreen">Batu 老師對你點頭微笑：</p>
+            <p class="pl-2">「所有的準備工作都精準無誤！你成功運用『小數位值』的智慧完成了陷阱測量、獵刀校準、並打包好了行囊。你已經具備了泰雅小獵人該有的細心與智慧。背上你的背簍與獵刀，我們出發進山吧！」</p>
+          </div>
+        </div>
+
+        <button onclick="resetGame()" class="px-8 py-4 bg-atayalRed hover:bg-red-700 text-white font-black text-lg rounded-xl shadow-lg hover:shadow-red-700/20 transform hover:-translate-y-0.5 transition-all duration-200">
+          再挑戰一次
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="bg-atayalBlack text-gray-400 py-6 px-4 text-center text-xs mt-10 border-t-4 border-atayalRed">
+    <div class="max-w-5xl mx-auto space-y-2">
+      <p class="font-bold text-gray-300">© 2026 泰雅小獵人文化數學整合教材 • 教育部素養導向教學資源</p>
+      <p>特別感謝李棟山部落耆老與教育團隊指導。遊戲中所包含之泰雅語字彙均符合教育部標準拼音原則。</p>
+    </div>
+  </footer>
+
+  <!-- 網頁原生音效合成器與遊戲控制邏輯 -->
+  <script>
+    // --- 聲音引擎 (Web Audio API) ---
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // 播放答對提示音 (木琴雙音階)
+    function playCorrectSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      
+      // 第一聲
+      const osc1 = audioCtx.createOscillator();
+      const gain1 = audioCtx.createGain();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(523.25, now); // C5
+      gain1.gain.setValueAtTime(0.3, now);
+      gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc1.connect(gain1);
+      gain1.connect(audioCtx.destination);
+      osc1.start(now);
+      osc1.stop(now + 0.3);
+
+      // 第二聲
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(659.25, now + 0.15); // E5
+      gain2.gain.setValueAtTime(0.3, now + 0.15);
+      gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+      osc2.connect(gain2);
+      gain2.connect(audioCtx.destination);
+      osc2.start(now + 0.15);
+      osc2.stop(now + 0.55);
+    }
+
+    // 播放錯誤提示音 (部落打擊低音)
+    function playWrongSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(120, now); // 低音
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      osc.start(now);
+      osc.stop(now + 0.4);
+    }
+
+    // 播放金屬拔刀聲 (第二關專屬)
+    function playSwordSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, now); // 高頻 A5
+      osc.frequency.exponentialRampToValueAtTime(1760, now + 0.4); // 向上滑音
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+
+    // 播放包裹飛躍聲 (第三關專屬)
+    function playWooshSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(300, now); 
+      osc.frequency.exponentialRampToValueAtTime(800, now + 0.3); // 向上掠過
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const icon = document.getElementById('sound-icon');
+      const btn = document.getElementById('sound-btn');
+      
+      if (isMuted) {
+        icon.setAttribute('data-lucide', 'volume-x');
+        btn.classList.add('bg-red-500/20');
+      } else {
+        icon.setAttribute('data-lucide', 'volume-2');
+        btn.classList.remove('bg-red-500/20');
+        initAudio();
+      }
+      lucide.createIcons();
+    }
+
+
+    // --- 遊戲狀態與切換邏輯 ---
+    let currentStage = 0; // 0: intro, 1~3: stages, 4: win
+
+    function updateProgressBar() {
+      const container = document.getElementById('progress-bar-container');
+      const fill = document.getElementById('progress-bar-fill');
+      const text = document.getElementById('progress-text');
+      
+      if (currentStage >= 1 && currentStage <= 3) {
+        container.classList.remove('hidden');
+        fill.style.width = `${(currentStage / 3) * 100}%`;
+        text.innerText = `關卡 ${currentStage} / 3`;
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    function goToStage(stageNum) {
+      currentStage = stageNum;
+      updateProgressBar();
+
+      // 隱藏所有視窗
+      document.getElementById('screen-intro').classList.add('hidden');
+      document.getElementById('screen-stage1').classList.add('hidden');
+      document.getElementById('screen-stage2').classList.add('hidden');
+      document.getElementById('screen-stage3').classList.add('hidden');
+      document.getElementById('screen-win').classList.add('hidden');
+
+      // 顯示目標視窗
+      if (stageNum === 0) {
+        document.getElementById('screen-intro').classList.remove('hidden');
+      } else if (stageNum === 1) {
+        document.getElementById('screen-stage1').classList.remove('hidden');
+      } else if (stageNum === 2) {
+        document.getElementById('screen-stage2').classList.remove('hidden');
+      } else if (stageNum === 3) {
+        document.getElementById('screen-stage3').classList.remove('hidden');
+        resetStage3State(); // 重設第三關狀態
+      } else if (stageNum === 4) {
+        document.getElementById('screen-win').classList.remove('hidden');
+      }
+    }
+
+    function startGame() {
+      initAudio();
+      goToStage(1);
+    }
+
+    function resetGame() {
+      // 重設輸入值與 UI
+      document.getElementById('s1-ones').value = '';
+      document.getElementById('s1-tenths').value = '';
+      document.getElementById('s1-hundredths').value = '';
+      document.getElementById('s1-thousandths').value = '';
+      document.getElementById('s1-feedback').innerHTML = '';
+      document.getElementById('s1-loop').classList.add('opacity-0');
+      document.getElementById('s1-glow-loop').classList.add('opacity-0');
+      
+      document.getElementById('s2-val1').value = '';
+      document.getElementById('s2-val2').value = '';
+      document.getElementById('s2-val3').value = '';
+      document.getElementById('s2-val4').value = '';
+      document.getElementById('s2-val5').value = '';
+      document.getElementById('s2-feedback').innerHTML = '';
+      document.getElementById('s2-glow').setAttribute('stroke-width', '0');
+      document.getElementById('s2-glow').classList.add('opacity-0');
+
+      goToStage(0);
+    }
+
+
+    // --- 第一關邏輯：精準的陷阱測量 ---
+    function checkStage1() {
+      const ones = document.getElementById('s1-ones').value.trim();
+      const tenths = document.getElementById('s1-tenths').value.trim();
+      const hundredths = document.getElementById('s1-hundredths').value.trim();
+      const thousandths = document.getElementById('s1-thousandths').value.trim();
+      const feedback = document.getElementById('s1-feedback');
+
+      // 正確答案：1.803 -> 個位:1, 十分位:8, 百分位:0, 千分位:3
+      if (ones === '1' && tenths === '8' && hundredths === '0' && thousandths === '3') {
+        playCorrectSound();
+        feedback.innerHTML = `<span class="text-emerald-600 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-5 h-5"></i> Mhway su! 藤繩發光並自動纏繞鎖緊在陷阱上了！</span>`;
+        lucide.createIcons();
+        
+        // 觸發藤繩纏繞與發光動畫
+        const loop = document.getElementById('s1-loop');
+        const glowLoop = document.getElementById('s1-glow-loop');
+        loop.classList.remove('opacity-0');
+        glowLoop.classList.remove('opacity-0');
+        glowLoop.classList.add('animate-pulse');
+
+        // 延遲前往第二關
+        setTimeout(() => {
+          goToStage(2);
+        }, 2200);
+      } else {
+        playWrongSound();
+        feedback.innerHTML = `<span class="text-atayalRed flex items-center gap-1"><i data-lucide="alert-circle" class="w-5 h-5"></i> 哎呀，這個長度陷阱會夾不緊喔，請再檢查一次！</span>`;
+        lucide.createIcons();
+      }
+    }
+
+
+    // --- 第二關邏輯：祖傳獵刀的拆解 ---
+    function checkStage2() {
+      const val1 = document.getElementById('s2-val1').value.trim();
+      const val2 = document.getElementById('s2-val2').value.trim();
+      const val3 = document.getElementById('s2-val3').value.trim();
+      const val4 = document.getElementById('s2-val4').value.trim();
+      const val5 = document.getElementById('s2-val5').value.trim();
+      const feedback = document.getElementById('s2-feedback');
+
+      // 正確等式: 12.347 = 10*(1) + 1*(2) + 0.1*(3) + 0.01*(4) + 0.001*(7)
+      if (val1 === '1' && val2 === '2' && val3 === '3' && val4 === '4' && val5 === '7') {
+        playSwordSound();
+        feedback.innerHTML = `<span class="text-emerald-600 flex items-center gap-1"><i data-lucide="shield-check" class="w-5 h-5"></i> 鏘！獵刀閃爍紅光，裝備準備就緒！</span>`;
+        lucide.createIcons();
+
+        // 觸發獵刀閃爍紅光特效
+        const glow = document.getElementById('s2-glow');
+        glow.classList.remove('opacity-0');
+        glow.setAttribute('stroke-width', '10');
+        glow.classList.add('animate-ping');
+
+        setTimeout(() => {
+          goToStage(3);
+        }, 2200);
+      } else {
+        playWrongSound();
+        feedback.innerHTML = `<span class="text-atayalRed flex items-center gap-1"><i data-lucide="alert-triangle" class="w-5 h-5"></i> 配重不對，拿起來會不順手喔！再檢查一下位值的數量。</span>`;
+        lucide.createIcons();
+      }
+    }
+
+
+    // --- 第三關邏輯：山林的綠色包裹術 (影像配對) ---
+    // 食材重量: 1: 3.475kg (腿肉), 2: 1.924kg (三層肉), 3: 0.63kg (魚)
+    // 葉片: A: 芭蕉葉(超大), B: 月桃葉(中), C: 野芋葉(小)
+    // 正確配對: 1 -> A, 2 -> B, 3 -> C
+    
+    let selectedFoodId = null;
+    let selectedLeafId = null;
+    let completedPairs = {}; // 紀錄完成配對 {foodId: leafId}
+
+    const correctPairs = {
+      1: 'A',
+      2: 'B',
+      3: 'C'
+    };
+
+    const emojiMap = {
+      1: '🍖',
+      2: '🥓',
+      3: '🐟'
+    };
+
+    function resetStage3State() {
+      selectedFoodId = null;
+      selectedLeafId = null;
+      completedPairs = {};
+      
+      // 重建 UI 外觀
+      for(let i=1; i<=3; i++) {
+        const card = document.getElementById(`food-card-${i}`);
+        card.className = "w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden";
+        card.disabled = false;
+      }
+      ['A', 'B', 'C'].forEach(id => {
+        const card = document.getElementById(`leaf-card-${id}`);
+        card.className = "w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden";
+        card.disabled = false;
+      });
+
+      document.getElementById('s3-submit-btn').disabled = true;
+      document.getElementById('s3-submit-btn').className = "flex-1 md:flex-initial px-8 py-3.5 bg-gray-300 text-gray-500 font-black rounded-xl cursor-not-allowed transition-all duration-200 tracking-wider";
+      document.getElementById('s3-feedback').innerHTML = "請點選食材與對應的葉子進行配對。";
+    }
+
+    function selectFood(id) {
+      if (completedPairs[id]) return; // 已配對的忽略
+
+      selectedFoodId = id;
+      // 重設所有食材卡的外觀，並高亮選擇的
+      for(let i=1; i<=3; i++) {
+        if (completedPairs[i]) continue;
+        const card = document.getElementById(`food-card-${i}`);
+        if (i === id) {
+          card.className = "w-full text-left bg-emerald-50 border-2 border-forestGreen p-4 rounded-2xl shadow-md transition-all duration-200 flex items-center space-x-3 ring-2 ring-forestGreen/20 relative overflow-hidden";
+        } else {
+          card.className = "w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden";
+        }
+      }
+
+      checkAndMatch();
+    }
+
+    function selectLeaf(id) {
+      // 檢查此葉片是否已被配對
+      if (Object.values(completedPairs).includes(id)) return;
+
+      selectedLeafId = id;
+      // 重設所有葉片卡外觀，高亮選擇的
+      ['A', 'B', 'C'].forEach(item => {
+        if (Object.values(completedPairs).includes(item)) return;
+        const card = document.getElementById(`leaf-card-${item}`);
+        if (item === id) {
+          card.className = "w-full text-left bg-emerald-50 border-2 border-forestGreen p-4 rounded-2xl shadow-md transition-all duration-200 flex items-center space-x-3 ring-2 ring-forestGreen/20 relative overflow-hidden";
+        } else {
+          card.className = "w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden";
+        }
+      });
+
+      checkAndMatch();
+    }
+
+    function checkAndMatch() {
+      const feedback = document.getElementById('s3-feedback');
+
+      if (selectedFoodId && selectedLeafId) {
+        // 判斷是否為正確配對
+        if (correctPairs[selectedFoodId] === selectedLeafId) {
+          playCorrectSound();
+          
+          const foodId = selectedFoodId;
+          const leafId = selectedLeafId;
+          completedPairs[foodId] = leafId;
+
+          // 食材與葉片卡片標記為已鎖定成功
+          const fCard = document.getElementById(`food-card-${foodId}`);
+          fCard.className = "w-full text-left bg-emerald-100 border-2 border-emerald-500 p-4 rounded-2xl shadow-sm opacity-60 flex items-center space-x-3 relative overflow-hidden cursor-not-allowed";
+          fCard.disabled = true;
+
+          const lCard = document.getElementById(`leaf-card-${leafId}`);
+          lCard.className = "w-full text-left bg-emerald-100 border-2 border-emerald-500 p-4 rounded-2xl shadow-sm opacity-60 flex items-center space-x-3 relative overflow-hidden cursor-not-allowed";
+          lCard.disabled = true;
+
+          // 播放包裹包好並飛入竹簍的動畫
+          triggerFlyingAnimation(emojiMap[foodId]);
+
+          feedback.innerHTML = `<span class="text-emerald-600 flex items-center gap-1"><i data-lucide="check" class="w-5 h-5"></i> 成功！葉子已把食材捲起包好，裝入背簍中！</span>`;
+          lucide.createIcons();
+
+          // 重設當前選擇
+          selectedFoodId = null;
+          selectedLeafId = null;
+
+          // 檢查是否全對
+          if (Object.keys(completedPairs).length === 3) {
+            const btn = document.getElementById('s3-submit-btn');
+            btn.disabled = false;
+            btn.className = "flex-1 md:flex-initial px-8 py-3.5 bg-atayalRed hover:bg-red-700 text-white font-black rounded-xl shadow-lg hover:shadow-red-700/20 transition-all duration-200 tracking-wider cursor-pointer animate-bounce";
+            feedback.innerHTML = `<span class="text-emerald-600 font-extrabold flex items-center gap-1"><i data-lucide="party-popper" class="w-5 h-5"></i> 三個行囊都完美包好了！點擊「完成行囊包裝」領取勳章吧！</span>`;
+            lucide.createIcons();
+          }
+
+        } else {
+          // 錯誤配對
+          playWrongSound();
+          feedback.innerHTML = `<span class="text-atayalRed flex items-center gap-1"><i data-lucide="x" class="w-5 h-5"></i> 哎呀，這張葉片不太合適。太重會撐破、太輕則浪費喔！請再試一次。</span>`;
+          lucide.createIcons();
+
+          // 只重設選擇框樣式，保留已選數值，讓學生重新選
+          const fCard = document.getElementById(`food-card-${selectedFoodId}`);
+          fCard.className = "w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden";
+          
+          const lCard = document.getElementById(`leaf-card-${selectedLeafId}`);
+          lCard.className = "w-full text-left bg-white border-2 border-gray-200 hover:border-forestGreen/50 p-4 rounded-2xl shadow-sm transition-all duration-200 flex items-center space-x-3 group relative overflow-hidden";
+
+          selectedFoodId = null;
+          selectedLeafId = null;
+        }
+      }
+    }
+
+    function triggerFlyingAnimation(emoji) {
+      playWooshSound();
+      const flying = document.getElementById('flying-item');
+      flying.innerText = `🍃${emoji}`;
+      flying.className = "absolute text-4xl opacity-100 transition-all duration-700 pointer-events-none scale-150 rotate-12";
+      
+      // 動畫路徑：從中間浮出，旋轉並縮小飛入背簍
+      setTimeout(() => {
+        flying.className = "absolute text-xs opacity-0 transition-all duration-700 pointer-events-none scale-50 translate-y-8 rotate-180";
+      }, 50);
+    }
+
+    function checkStage3() {
+      if (Object.keys(completedPairs).length === 3) {
+        goToStage(4);
+      }
+    }
+
+    // 初始化 Lucide 圖標
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
